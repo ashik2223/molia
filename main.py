@@ -3482,7 +3482,7 @@ bot_settings = {
     "min_withdraw": 100.0,
     "otp_reward": 0.01,
     "refer_reward": 0.02,
-    "currency": "BDT",
+    "currency": "USDT",
     "service_country_rewards": {},
     "ui_color_mode": "on",
     "custom_button_colors": {},
