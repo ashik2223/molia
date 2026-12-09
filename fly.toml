@@ -6,13 +6,29 @@
 app = "samiaratul"
 primary_region = "iad"
 
+# বন্ধ করার সময় বট ডেটা সেভ করে নেয় (SIGTERM হ্যান্ডলার কোডে আছে), তাই ৩০ সেকেন্ড সময় দেওয়া হলো
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+# ডিপ্লয়ের সময় পুরনো আর নতুন মেশিন একসাথে চলবে না (একসাথে চললে বটের লিডার-লক সমস্যা করে)
+[deploy]
+  strategy = "immediate"
+
 [http_service]
   internal_port = 8000
   force_https = true
-  auto_stop_machines = "off"
-  auto_start_machines = true
-  min_machines_running = 1
+  auto_stop_machines = "off"       # অলস ভেবে মেশিন বন্ধ করা একদম নিষেধ
+  auto_start_machines = true       # কোনোভাবে বন্ধ হলে রিকোয়েস্ট এলেই আবার চালু
+  min_machines_running = 1         # সবসময় কমপক্ষে ১টা মেশিন চালু
 
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    method = "GET"
+    timeout = "10s"
+    path = "/"
+
+# বট যেকোনো কারণে বন্ধ হলে (এমনকি exit 0 হলেও) সবসময় আবার চালু হবে
 [[restart]]
   policy = "always"
 
